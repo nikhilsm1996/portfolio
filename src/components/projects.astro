@@ -1,0 +1,109 @@
+---
+import { Image } from "astro:assets";
+import giftopia from "../../public/logogiftopia.jpg";
+import readingspace from "../../public/logoreadingspace.jpg";
+
+interface Project {
+  title: string;
+  image: ImageMetadata;
+  link: string;
+  preview?: string;
+  status: string;
+  description: string;
+}
+
+const projects: Project[] = [
+  {
+    title: "Giftopia – Online Gifting Platform",
+    image: giftopia as ImageMetadata,
+    link: "https://github.com/nikhilsm1996/giftopia",
+    description:
+      "Built full-stack e-commerce application with product catalog, shopping cart, and order management system. Implemented secure user authentication using JWT and role-based authorization for admin dashboard. Designed RESTful APIs for product CRUD operations and order processing.",
+  },
+  {
+    title: "Reading Space - Library Slot Booking System",
+    image: readingspace as ImageMetadata,
+    link: "https://github.com/nikhilsm1996/readingspace",
+    description:
+      "Developed real-time seat booking application with dynamic availability tracking and seat selection. Created admin dashboard for managing bookings, room capacity, and user reservations. Built responsive UI with interactive seat map visualization.",
+  },
+];
+---
+
+<section
+  id="projects"
+  class="py-12 border-t border-[#ffffff10] text-[var(--white)]"
+>
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">My work</h2>
+    <h3 class="text-4xl md:text-5xl font-medium mb-12">Projects</h3>
+
+    <div class="space-y-16">
+      {projects.map((project) => (
+        <div class="flex flex-col md:flex-row items-center gap-8 group">
+          
+          <!-- Project Image -->
+          <a
+            href={project.preview ?? project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="md:w-1/2 w-full"
+          >
+            <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 bg-[#0f0f0f] flex items-center justify-center h-64 md:h-80">
+              <Image
+                src={project.image}
+                alt={project.title}
+                class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+          </a>
+
+          <!-- Project Info -->
+          <div class="md:w-1/2 space-y-4">
+            <h4 class="text-2xl font-semibold">{project.title}</h4>
+            <span class="text-sm text-[var(--white-icon)]">
+              {project.status}
+            </span>
+
+            <p class="text-[var(--white-icon)] leading-relaxed">
+              {project.description}
+            </p>
+
+            <!-- Links -->
+            <div class="flex gap-4 mt-2">
+              <a
+                href={project.link}
+                target="_blank"
+                aria-label="GitHub"
+                class="px-4 py-2 border border-[var(--white-icon-tr)] rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)] hover:text-white transition"
+              >
+                GitHub
+              </a>
+
+              {project.preview && (
+                <a
+                  href={project.preview}
+                  target="_blank"
+                  aria-label="Live Preview"
+                  class="px-4 py-2 border border-[var(--white-icon-tr)] rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)] hover:text-white transition"
+                >
+                  Live Preview
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- More Projects -->
+    <a
+      target="_blank"
+      href="https://github.com/nikhilsm1996"
+      aria-label="GitHub"
+      class="w-full flex items-center justify-center gap-2 mt-12 text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-[var(--white-icon-tr)] p-3 rounded-full bg-[#1414149c] hover:bg-[var(--white-icon-tr)] hover:scale-105"
+    >
+      <span class="md:text-lg text-md">More projects on GitHub</span>
+    </a>
+  </div>
+</section>
