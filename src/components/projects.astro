@@ -8,7 +8,6 @@ interface Project {
   image: ImageMetadata;
   link: string;
   preview?: string;
-  status: string;
   description: string;
 }
 
@@ -61,9 +60,7 @@ const projects: Project[] = [
           <!-- Project Info -->
           <div class="md:w-1/2 space-y-4">
             <h4 class="text-2xl font-semibold">{project.title}</h4>
-            <span class="text-sm text-[var(--white-icon)]">
-              {project.status}
-            </span>
+        
 
             <p class="text-[var(--white-icon)] leading-relaxed">
               {project.description}
